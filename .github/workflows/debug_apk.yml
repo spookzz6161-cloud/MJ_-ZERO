@@ -52,6 +52,11 @@ jobs:
         with:
           add-job-summary: on-failure
 
+      - name: Test Gradle Plugin Portal
+        run: |
+          curl -IL --max-time 30 https://plugins.gradle.org/m2/
+          curl -IL --max-time 30 https://plugins.gradle.org/m2/org/gradle/toolchains/foojay-resolver-convention/org.gradle.toolchains.foojay-resolver-convention.gradle.plugin/1.0.0/org.gradle.toolchains.foojay-resolver-convention.gradle.plugin-1.0.0.pom
+
       - name: Setup Rust toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
